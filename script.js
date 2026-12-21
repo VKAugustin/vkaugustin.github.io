@@ -833,6 +833,12 @@
 
     const form = $('#cform');
     const TO = 'vidushan.svka@gmail.com';
+    // Paste your Formspree form link here, e.g. 'https://formspree.io/f/abcdwxyz'
+    // (free: formspree.io -> New form). It is safe to keep in public code.
+    // While empty, the form simply opens the visitor's email app instead.
+    const FORM_URL = '';
+    const noteEl = $('.note', form);
+    if (noteEl) noteEl.textContent = FORM_URL ? 'Your message is delivered straight to my inbox.' : 'Opens your email app with the message ready to send.';
     const sendBtn = $('button[type="submit"]', form), sendLbl = $('span', sendBtn);
     const mailtoFallback = (name, email, text) => {
       const body = `${text}\n\n— ${name} (${email})`;
@@ -849,15 +855,17 @@
       const data = { name: name.value.trim(), email: email.value.trim(), message: msg.value.trim() };
       // hidden honeypot: bots fill it in, people never see it
       if ($('#fHoney').value) { toast('message sent — thank you!'); form.reset(); return; }
+      if (!FORM_URL) { toast('opening your email app…'); mailtoFallback(data.name, data.email, data.message); return; }
       sendBtn.disabled = true; sendLbl.textContent = 'Sending…';
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
       try {
-        const res = await fetch('https://formsubmit.co/ajax/' + TO, {
-          method: 'POST',
+        const res = await fetch(FORM_URL, {
+          method: 'POST', signal: ctl.signal,
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ ...data, _subject: 'Portfolio message from ' + data.name, _template: 'table', _captcha: 'false' })
+          body: JSON.stringify({ name: data.name, email: data.email, message: data.message, _subject: 'Portfolio message from ' + data.name })
         });
         const json = await res.json().catch(() => ({}));
-        if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || 'send failed');
+        if (!res.ok || json.ok === false || json.error) throw new Error(json.error || 'send failed');
         form.reset(); sendLbl.textContent = 'Sent ✓';
         toast('message sent — thank you, I will reply soon!');
         setTimeout(() => { sendLbl.textContent = 'Send message'; }, 3500);
@@ -865,7 +873,7 @@
         sendLbl.textContent = 'Send message';
         toast('could not send directly — opening your email app instead');
         mailtoFallback(data.name, data.email, data.message);
-      } finally { sendBtn.disabled = false; }
+      } finally { clearTimeout(timer); sendBtn.disabled = false; }
     });
     $$('input, textarea', form).forEach(el => el.addEventListener('input', () => el.parentElement.classList.remove('err')));
 
