@@ -836,7 +836,7 @@
     // Paste your Formspree form link here, e.g. 'https://formspree.io/f/abcdwxyz'
     // (free: formspree.io -> New form). It is safe to keep in public code.
     // While empty, the form simply opens the visitor's email app instead.
-    const FORM_URL = '';
+    const FORM_URL = 'https://formspree.io/f/mrpkyyyr';
     const noteEl = $('.note', form);
     if (noteEl) noteEl.textContent = FORM_URL ? 'Your message is delivered straight to my inbox.' : 'Opens your email app with the message ready to send.';
     const sendBtn = $('button[type="submit"]', form), sendLbl = $('span', sendBtn);
