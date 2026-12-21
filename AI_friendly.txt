@@ -1,0 +1,259 @@
+AI_friendly.txt  -  HANDOVER NOTES FOR ANY AI AGENT (OR HUMAN) EDITING THIS SITE
+Last updated: 2026-12-21
+
+NOTE: this file is public (GitHub repo + GitHub Pages). Never put secrets,
+tokens, passwords, or other people's private data in it.
+
+======================================================================
+1. WHAT THIS IS
+======================================================================
+Personal portfolio website of Vidushan Sivabalan (Data Analyst & IT enthusiast,
+Sri Lanka). Plain static site: HTML + CSS + vanilla JS. NO build step, NO
+framework, NO npm dependencies, NO external requests except the contact form.
+It works when you simply open index.html in a browser.
+
+Live URL ..... https://vkaugustin.github.io
+Repo ......... https://github.com/VKAugustin/vkaugustin.github.io  (branch: main)
+Hosting ...... GitHub Pages, served from branch main, folder "/" (repo root).
+               The repo root IS this folder (proto_2). A file named .nojekyll
+               is present so Pages serves files as-is.
+Deploy ....... "git push origin main". Pages rebuilds in roughly 1-3 minutes.
+               Verify with: curl -s -o /dev/null -w "%{http_code}" <file url>
+Local folder . c:\Personal\portfolio\proto_2   (c:\Personal\portfolio\proto_1 is
+               an older, separate first version - do not mix them up).
+
+Design brief (from the owner): modelled on https://focaldive.io/ - dark
+"blueprint" look, BLACK + NAVY + GOLD palette, minimal animation and art,
+interactive, fits a data/IT profession, programming (monospace) font.
+
+======================================================================
+2. FILE MAP
+======================================================================
+index.html ........ all markup, inline SVG icon sprite, all page text
+styles.css ........ all styling (tokens at top, then components, then media queries)
+script.js ......... all site behaviour, one big IIFE (see section 5)
+fonts.css ......... JetBrains Mono embedded as Base64 (do not hand-edit; ~54 KB)
+images.js ......... window.IMAGES = { portrait, graduation, standing, tree } as
+                    Base64 data-URIs (~630 KB). <img data-img="key"> in the HTML
+                    gets its src from here at load. To change a photo, replace
+                    the data-URI for that key (keep it reasonably small).
+christmas.js/.css . TEMPORARY seasonal effect (santa cap + snow). See section 8.
+favicon.svg, favicon.ico, favicon-32.png, apple-touch-icon.png ... tab icons
+Vidushan_Sivabalan_CV.pdf / .docx ... the downloadable CV (see section 7)
+README.md ......... one-line readme
+.nojekyll ......... keep it
+AI_friendly.txt ... this file
+
+Everything is Base64/inline on purpose (owner wanted images embedded as Base64
+and separate html/css/js files). Do not add CDN links, web fonts, analytics or
+trackers.
+
+======================================================================
+3. PAGE STRUCTURE (index.html, top to bottom)
+======================================================================
+ .logo (top-left hexagon "V" mark, links to #top)
+ .pill-nav  fixed bottom pill: theme toggle + anchors (Skills, Lab, Work,
+            Experience, About, "Let's talk")
+ <header class="hero">   tag "seeking opportunities...", big title with a
+                         rotating word, intro paragraph, buttons
+                         ("Let's talk" -> #contact, "Download CV" -> PDF),
+                         isometric SVG pipeline scene (built by JS)
+ #about-me  scroll-lit statement paragraph (words light up while scrolling)
+ .stats     3 count-up cards: Roles 3 / Tools & techs 20+ / Communication languages 3
+ #skills    skill cells + "toolbox" rows
+ #lab       tabbed interactive window #dq with 3 tabs:
+              - "Live stream"  canvas data-pipeline game (rules not_null /
+                unique / valid_format, bad-data slider, "inject chaos")
+              - "Spot the difference"  3-round timed game, best score kept in
+                localStorage key dqBest
+              - "Validate a table"  step-through data-cleaning demo (#dqTable)
+ #work      3 projects (AI assistant, IoT expert system, e-commerce site)
+ #experience  timeline
+ #about     portrait, communication-language bars, education/interest cells,
+            3 photos
+ #contact   copy-email button, contact form, location
+ <footer class="foot">
+
+Section ids used by the nav / scroll-spy: skills, lab, work, experience, about,
+contact. If you rename or add a section, update the pill-nav links and the
+scroll-spy list in script.js.
+
+======================================================================
+4. DESIGN SYSTEM (styles.css)
+======================================================================
+Theme = attribute on <html>: data-theme="dark" | "light". Stored in
+localStorage key "theme2". Toggle uses a View-Transitions circular reveal.
+All colours are CSS variables at the top of styles.css - change colours THERE,
+never hard-code hex values in components.
+
+ Dark : --bg #05070d  --panel #090e1b  --stroke #16213a  --head #f4f0e4
+        --body #a2adc4  --gold #ffc20e   (black + navy + gold)
+ Light: --bg #f7f5ee (ivory)  --head #0a1226 (navy ink)  --gold #f2b100
+        --accent #9b6400 (gold used for TEXT, darker for contrast)
+
+Look & feel rules: dashed "blueprint" borders (1px dashed var(--stroke)),
+thin light-weight headings (font-weight 300) with italic gold accent words
+(<em>), JetBrains Mono everywhere, big thin numerals, dot-grid cells, minimal
+glow. Layout is a centred ".frame" (max-width var(--frame)) with side padding
+var(--padx) (40px; 24px under 900px; 18px under 640px).
+Reveal-on-scroll: add class "rv" (optionally style="--d:.1s" for delay);
+JS adds "in" when visible. Respect prefers-reduced-motion (already handled).
+
+GOTCHA: styles.css has  [hidden]{display:none!important}  because .btn uses
+display:inline-flex and would otherwise ignore the hidden attribute.
+
+======================================================================
+5. JAVASCRIPT (script.js) - ONE IIFE, SECTIONS IN ORDER
+======================================================================
+ helpers ($, $$) and toast()          small bottom toast messages
+ images                               fills <img data-img="..."> from window.IMAGES
+ theme                                setTheme / toggle / localStorage
+ reveal                               IntersectionObserver for .rv
+ .spot pointer light                  mouse-follow glow on panels
+ rotating hero word                   cycles words in #rot with a typing caret
+ scroll-lit statement                 splits paragraph into words, lights them
+ count-up                             stats numbers
+ scroll: progress bar, nav spy        highlights the pill-nav item of the
+                                      section nearest the top
+ isometric hero scene                 P(x,y,z) projects 3D->2D; box() builds SVG
+                                      cubes; extract -> validate gate -> publish
+                                      conveyor filling a 3x3x3 gold cube;
+                                      pointer parallax via --px/--py; pauses
+                                      when off-screen
+ DQ "validate a table" demo           #dqTable
+ lab tabs                             ARIA tabs
+ live data stream (canvas)            has a compact layout under 560px wide
+ spot-the-difference game
+ contact module                       copy e-mail, form submit, mailto fallback
+
+Pitfalls learned the hard way:
+ * When editing JS programmatically with String.replace, "$$" in the
+   replacement is collapsed to "$" (this once broke  $$(...)  calls). Use
+   split/join or a replacer function.
+ * Declare const GATES (and similar) BEFORE any function that runs resize() at
+   startup, otherwise a temporal-dead-zone error kills the stream demo.
+ * Do NOT inject a favicon from JavaScript. An old block in script.js used to
+   append a data-URI icon drawn as a "W"; it overrode the real <link rel=icon>
+   files, so the browser tab showed a W instead of the V logo. It was removed on
+   2026-12-21. Icons now come ONLY from the <link> tags in index.html.
+
+======================================================================
+6. CONTACT FORM
+======================================================================
+Provider: Formspree. Endpoint (public, already in script.js):
+  https://formspree.io/f/mrpkyyyr
+Constants at the top of the contact module in script.js:  TO (public e-mail)
+and FORM_URL.
+Flow: validate -> check hidden honeypot field #fHoney (bots fill it; if filled,
+silently pretend success) -> fetch POST JSON {name, email, message, _subject}
+with a 15 s AbortController timeout -> success when res.ok and no json.error /
+ok===false -> otherwise fall back to a mailto: link so the visitor can still
+reach the owner. Messages are delivered to the owner's inbox by Formspree.
+The Formspree dashboard/spam settings belong to the owner's account; an agent
+cannot change them. Other providers were tried and rejected (FormSubmit was
+very slow, Web3Forms returned 403) - do not switch without testing.
+The site is static: there is no server of ours to hold secrets. Never add API
+keys to client-side files.
+
+======================================================================
+7. CV FILES
+======================================================================
+Vidushan_Sivabalan_CV.pdf and .docx are linked from the "Download CV" button
+(index.html, class btn-link) and are served from the site root.
+They are deliberately ATS-friendly: plain white A4 page, black text, single
+column, no tables, no images, standard headings, real bullets, Arial 10pt,
+contact details in the body, hyperlinks (black, underlined) for phone, email,
+LinkedIn, GitHub, this website, LeetCode, HackerRank.
+Sections: contact + links, summary, experience, education, skills, projects,
+communication languages, interests. NO references section (see privacy rules).
+The PDF was produced by Chrome headless from HTML ("--print-to-pdf",
+--no-pdf-header-footer); the DOCX with the "docx" npm package (ExternalHyperlink
+for links). The generator script is NOT stored in this repo. To update the CV
+either regenerate both files the same way (keep them in sync and keep the same
+file names so the link keeps working), or edit the DOCX in Word and export a PDF.
+After changing: commit + push, then check the live PDF URL returns 200.
+The older file Vidushan.pdf was deleted from the site (it contained third-party
+contact details); do not re-add it.
+
+======================================================================
+8. TEMPORARY CHRISTMAS THEME (christmas.js + christmas.css)
+======================================================================
+Santa cap on the logo (SVG group injected into .logo svg) and a fixed full-screen
+<canvas class="snow"> (z-index 40, pointer-events none, below the nav z-index 50)
+with crystal snowflakes + soft specks. Sprites are pre-rendered once per theme.
+It AUTO-DISABLES after 5 January (runs only in December and Jan 1-5).
+To remove permanently: delete christmas.js and christmas.css and delete the two
+lines in index.html marked  <!-- christmas (temporary) -->. Nothing else depends
+on them. The owner said it is temporary and wants it gone in January.
+The tab icon does not have the cap.
+
+======================================================================
+9. TAB ICON (FAVICON)
+======================================================================
+Design: dark rounded square, gold hexagon, white "V", small gold dot on top
+(matches the .logo SVG in the page). Files: favicon.svg, favicon.ico (32px PNG
+inside ICO), favicon-32.png, apple-touch-icon.png (180px). Linked in <head> with
+a cache-busting query (?v=5). Browsers cache tab icons hard: when you change the
+icon, change the files AND bump the ?v= number in all four link tags. To
+regenerate PNG/ICO from the SVG you can screenshot it with headless Chrome.
+The owner liked the original logo (hexagon + V + dot, top-left corner) - do not
+redesign it unasked. The page <title> is
+"Vidushan Sivabalan | Data Analyst & IT Enthusiast".
+
+======================================================================
+10. CONTENT FACTS (keep consistent everywhere: page, meta tags, CV)
+======================================================================
+Title wording: "Data Analyst and IT enthusiast". Current job title at CUBE
+GLOBAL stays "Data Quality Analyst" (May 2024 - present). Earlier: Data Analyst
+at TBS (Mar-Jul 2023); Telemarketing Executive & data scraping at TBS
+(2022-2023). Education: B.Sc (Hons.) in Information Technology, The Open
+University of Sri Lanka, 2021-2025 (completed 2025). Location shown on the
+site: Hatton, Nuwara Eliya, Sri Lanka. Photo caption on the About portrait:
+"Nawala, OUSL . Sri Lanka". Use the phrase "communication languages" (not
+"languages"). The old "3 Projects" stat card was intentionally removed.
+Public profile links used on the CV/site: linkedin.com/in/vidushan,
+github.com/VKAugustin, vkaugustin.github.io, leetcode.com/Vidushan,
+hackerrank.com/profile/vidushan.
+If the owner gives new facts (new job, dates, skills), update ALL of: index.html
+text + <title>/meta description, and both CV files.
+
+======================================================================
+11. PRIVACY RULES (IMPORTANT)
+======================================================================
+ * Do NOT add the owner's former reference person (name, phone, e-mail) to the
+   site or the CV. The owner explicitly said no reference person on the page.
+ * Do not publish other people's personal data. Do not send the owner's
+   personal details to third-party services unless the owner asks.
+ * Do not add trackers, analytics or third-party scripts.
+ * The old CV that contained third-party data still exists in older git commits.
+   Removing it from history needs a history rewrite + force-push: only do that
+   if the owner explicitly asks.
+
+======================================================================
+12. TESTING & WORKFLOW TIPS
+======================================================================
+ * Preview: serve the folder with any static server (e.g. node, or
+   "npx serve") and open http://localhost:PORT/. Opening index.html via file://
+   also works, but the contact form needs http(s).
+ * Always check dark AND light theme, desktop (~1440px) and mobile (~390px).
+   There must be no horizontal scroll (document.scrollWidth == window width).
+ * Headless Chrome with software rendering runs at ~1 fps, so animations look
+   frozen in screenshots; verify animation logic by reasoning/fast-forwarding,
+   not by waiting.
+ * Only stop processes you started (by PID); avoid wildcard deletes.
+ * Git: user commits to main directly. Commit message style: short imperative
+   subject. CRLF/LF warnings on Windows are harmless.
+   If a push is rejected (non-fast-forward) the owner may have edited files via
+   the GitHub web UI: run "git fetch" and inspect before merging/resetting; do
+   not force-push without asking.
+ * After pushing, confirm the live site (HTTP 200) and remind the owner to hard
+   refresh (Ctrl+F5) because browsers cache aggressively.
+
+======================================================================
+13. OWNER PREFERENCES SEEN SO FAR
+======================================================================
+ * Wants it simple, good-looking, minimal animation, monospace "programming" fonts.
+ * Likes the current look; makes small iterative requests (text tweaks, logo,
+   seasonal effects). Prefer small targeted edits over redesigns.
+ * Wants each change pushed to GitHub when asked. Commit + push only when asked.
+ * Replies should be concise and say plainly what changed and what was verified.

@@ -22,15 +22,9 @@
     toastT = setTimeout(() => toastEl.classList.remove('show'), 2600);
   }
 
-  /* ---------- images (Base64 from images.js) + favicon ---------- */
+  /* ---------- images (Base64 from images.js) ---------- */
   const IM = window.IMAGES || {};
   $$('img[data-img]').forEach(img => { if (IM[img.dataset.img]) img.src = IM[img.dataset.img]; });
-  (() => {
-    const svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='10' fill='%2305070d'/><path d='M24 6l15 8.7v17.6L24 41 9 32.3V14.7z' fill='none' stroke='%23ffc20e' stroke-width='2.5' stroke-linejoin='round'/><path d='M16 19l5 11 3-7 3 7 5-11' fill='none' stroke='%23f4f0e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>";
-    const l = document.createElement('link');
-    l.rel = 'icon'; l.href = 'data:image/svg+xml,' + svg;
-    document.head.appendChild(l);
-  })();
 
   /* ---------- theme (circular reveal via View Transitions) ---------- */
   const themeBtn = $('#themeBtn');
