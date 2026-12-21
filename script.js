@@ -832,7 +832,13 @@
     });
 
     const form = $('#cform');
-    form.addEventListener('submit', e => {
+    const TO = 'vidushan.svka@gmail.com';
+    const sendBtn = $('button[type="submit"]', form), sendLbl = $('span', sendBtn);
+    const mailtoFallback = (name, email, text) => {
+      const body = `${text}\n\n— ${name} (${email})`;
+      location.href = `mailto:${TO}?subject=${encodeURIComponent('Hello from your portfolio — ' + name)}&body=${encodeURIComponent(body)}`;
+    };
+    form.addEventListener('submit', async e => {
       e.preventDefault();
       const name = $('#fName'), email = $('#fEmail'), msg = $('#fMsg');
       let ok = true;
@@ -840,9 +846,26 @@
         const good = test(el.value); el.parentElement.classList.toggle('err', !good); if (!good) ok = false;
       });
       if (!ok) { toast('please fill in all fields'); return; }
-      const body = `${msg.value.trim()}\n\n— ${name.value.trim()} (${email.value.trim()})`;
-      location.href = `mailto:vidushan.svka@gmail.com?subject=${encodeURIComponent('Hello from your portfolio — ' + name.value.trim())}&body=${encodeURIComponent(body)}`;
-      toast('opening your email app…');
+      const data = { name: name.value.trim(), email: email.value.trim(), message: msg.value.trim() };
+      // hidden honeypot: bots fill it in, people never see it
+      if ($('#fHoney').value) { toast('message sent — thank you!'); form.reset(); return; }
+      sendBtn.disabled = true; sendLbl.textContent = 'Sending…';
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/' + TO, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ ...data, _subject: 'Portfolio message from ' + data.name, _template: 'table', _captcha: 'false' })
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || 'send failed');
+        form.reset(); sendLbl.textContent = 'Sent ✓';
+        toast('message sent — thank you, I will reply soon!');
+        setTimeout(() => { sendLbl.textContent = 'Send message'; }, 3500);
+      } catch (err) {
+        sendLbl.textContent = 'Send message';
+        toast('could not send directly — opening your email app instead');
+        mailtoFallback(data.name, data.email, data.message);
+      } finally { sendBtn.disabled = false; }
     });
     $$('input, textarea', form).forEach(el => el.addEventListener('input', () => el.parentElement.classList.remove('err')));
 
