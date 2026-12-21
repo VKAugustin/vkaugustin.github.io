@@ -94,12 +94,13 @@ strong, b { font-weight: 600; color: var(--head); }
 .js .rv.in { opacity: 1; translate: 0 0; }
 
 /* ---------- Logo / progress ---------- */
-.logo { position: absolute; top: 22px; left: 50%; translate: -50% 0; width: 44px; height: 44px; z-index: 5; transition: transform .4s var(--ease); }
-.logo:hover { transform: rotate(60deg) scale(1.06); }
-.logo svg { width: 100%; height: 100%; overflow: visible; }
+.logo { position: absolute; top: 22px; left: var(--padx); z-index: 5; display: flex; align-items: center; gap: 12px; color: var(--head); }
+.logo svg { width: 42px; height: 42px; overflow: visible; flex: none; transition: transform .5s var(--ease); }
+.logo:hover svg { transform: rotate(60deg) scale(1.06); }
+.logo-name { font-size: clamp(15px, 2vw, 19px); font-weight: 500; letter-spacing: -.03em; white-space: nowrap; }
 .lg-a { fill: none; stroke: var(--gold); stroke-width: 2; stroke-linejoin: round; filter: drop-shadow(0 0 8px var(--gold-glow)); }
 .lg-c { fill: var(--gold); }
-.lg-b { fill: none; stroke: var(--head); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.lg-b { fill: none; stroke: var(--head); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .progress { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 60; pointer-events: none; }
 .progress span { display: block; height: 100%; background: var(--gold); transform-origin: left; transform: scaleX(0); box-shadow: 0 0 12px var(--gold-glow); }
 
