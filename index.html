@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vidushan Sivabalan — Data Analyst &amp; IT Enthusiast</title>
+<meta name="description" content="Vidushan Sivabalan — Data Analyst and IT enthusiast from Sri Lanka. Python, SQL, web and AI.">
+<meta name="theme-color" content="#05070d">
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try { d.setAttribute('data-theme', localStorage.getItem('theme2') || 'dark'); } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<script src="images.js"></script>
+</head>
+<body>
+
+<!-- ============ Icon sprite ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9zM19 3v4M17 5h4M19 15v4M17 17h4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="m15 4 5 5L8 21l-5-5zM14 5l5 5M5 3v3M3.5 4.5h3M20 16v3M18.5 17.5h3"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ Logo ============ -->
+<a class="logo" href="#top" aria-label="Vidushan Sivabalan — back to top">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path class="lg-a" d="M24 3l18 10.4v21.2L24 45 6 34.6V13.4z"/>
+    <path class="lg-b" d="M15.5 16 24 33l8.5-17"/><circle class="lg-c" cx="24" cy="13" r="1.8"/>
+  </svg>
+</a>
+
+<!-- ============ Bottom pill nav ============ -->
+<nav class="pill-nav" aria-label="Primary">
+  <button class="pn-theme" id="themeBtn" type="button" aria-label="Toggle light / dark theme">
+    <svg class="ico ic-sun"><use href="#i-sun"/></svg>
+    <svg class="ico ic-moon"><use href="#i-moon"/></svg>
+  </button>
+  <a href="#skills" data-spy="skills" class="hide-sm">Skills</a>
+  <a href="#lab" data-spy="lab">Lab</a>
+  <a href="#work" data-spy="work">Work</a>
+  <a href="#experience" data-spy="experience" class="hide-sm">Experience</a>
+  <a href="#about" data-spy="about">About</a>
+  <a href="#contact" class="pn-cta" data-spy="contact">Let's talk <svg class="ico"><use href="#i-up-right"/></svg></a>
+</nav>
+
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<div class="frame" id="top">
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="pad">
+    <span class="tag rv"><i class="dot"></i> seeking opportunities to grow &amp; learn</span>
+
+    <h1 class="hero-title">
+      <span class="ln rv" style="--d:.05s">I make data <em class="rot" id="rot">trustworthy</em><i class="caret" aria-hidden="true"></i></span>
+      <span class="ln rv" style="--d:.15s">and software that <em>feels effortless</em></span>
+    </h1>
+
+    <div class="hero-row">
+      <p class="hero-sub rv" style="--d:.28s">
+        Hi, I'm <strong>Vidushan Sivabalan</strong> — a Data Analyst and IT enthusiast from Sri&nbsp;Lanka.
+        I work with Python, SQL, the web and applied AI to turn messy information into things people can rely on.
+      </p>
+      <div class="hero-cta rv" style="--d:.36s">
+        <a class="btn btn-gold" href="#contact"><span>Let's talk</span><svg class="ico"><use href="#i-up-right"/></svg></a>
+        <a class="btn btn-link" href="Vidushan.pdf" download><span>Download CV</span><svg class="ico"><use href="#i-down"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- isometric pipeline scene (built in script.js) -->
+  <div class="scene rv" id="scene" style="--d:.2s" aria-label="Animated isometric illustration of a data pipeline: raw data is extracted, validated at a gate and published as clean data" role="img">
+    <svg id="sceneSvg" xmlns="http://www.w3.org/2000/svg"><g id="world"></g></svg>
+    <div class="co" data-hl="raw"><div class="co-card"><svg class="ico"><use href="#i-cube"/></svg><div><b>01 extract</b><small>capture data from the source</small></div></div></div>
+    <div class="co" data-hl="gate"><div class="co-card"><svg class="ico"><use href="#i-shield"/></svg><div><b>02 validate()</b><small>compare · dedupe · normalise</small></div></div></div>
+    <div class="co" data-hl="clean"><div class="co-card"><svg class="ico"><use href="#i-check"/></svg><div><b>03 publish</b><small>clean data → end users</small></div></div></div>
+    <p class="scene-hint" aria-hidden="true">[ click the raw stack to send a batch ]</p>
+  </div>
+
+  <ul class="trio pad">
+    <li class="rv"><span class="trio-i"><svg class="ico"><use href="#i-cube"/></svg></span>Data quality at CUBE GLOBAL</li>
+    <li class="rv" style="--d:.08s"><span class="trio-i"><svg class="ico"><use href="#i-spark"/></svg></span>Python · SQL · AI &amp; LLMs</li>
+    <li class="rv" style="--d:.16s"><span class="trio-i"><svg class="ico"><use href="#i-shield"/></svg></span>B.Sc (Hons.) Information Technology</li>
+  </ul>
+</header>
+
+<main>
+
+<!-- ============ STATEMENT ============ -->
+<section class="sec statement" id="about-me">
+  <div class="pad">
+    <p class="lit" id="lit">I compare captured data against its *source*, resolve discrepancies and make sure the right data reaches the people who use it. By pairing careful analysis with *Python*, SQL and practical *AI*, I build things that are accurate, tested and easy to *trust* — not just things that look good.</p>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats">
+  <div class="stat rv"><b data-count="3">0</b><h3>Roles</h3><p>From client support, to data analyst, to data quality.</p></div>
+  <div class="stat rv" style="--d:.08s"><b data-count="20" data-suffix="+">0</b><h3>Tools &amp; techs</h3><p>Languages, databases, AI services and design tools.</p></div>
+  <div class="stat rv" style="--d:.16s"><b data-count="3">0</b><h3>Communication languages</h3><p>English, Tamil and Sinhala — working across teams.</p></div>
+</section>
+
+<!-- ============ SKILLS (what I work with) ============ -->
+<section class="sec" id="skills">
+  <div class="pad sec-head">
+    <span class="tag rv"><i class="dot"></i> skills</span>
+    <h2 class="h2 rv" style="--d:.05s">What I work with <em>from raw data to shipped product</em></h2>
+  </div>
+
+  <div class="cells">
+    <!-- 1 data quality -->
+    <article class="cell c2 spot rv">
+      <div class="art"><svg viewBox="0 0 320 190" aria-hidden="true">
+        <g class="a-lines">
+          <path d="M70 34H250M70 66H250M70 98 250 130M70 130 250 98M70 162H250"/>
+        </g>
+        <path class="a-miss" d="M70 98 250 130"/>
+        <g class="a-nodes">
+          <circle cx="70" cy="34" r="5"/><circle cx="70" cy="66" r="5"/><circle cx="70" cy="98" r="5"/><circle cx="70" cy="130" r="5"/><circle cx="70" cy="162" r="5"/>
+          <circle cx="250" cy="34" r="5"/><circle cx="250" cy="66" r="5"/><circle cx="250" cy="98" r="5"/><circle cx="250" cy="130" r="5"/><circle cx="250" cy="162" r="5"/>
+        </g>
+        <text class="a-t" x="70" y="16" text-anchor="middle">source</text>
+        <text class="a-t" x="250" y="16" text-anchor="middle">captured</text>
+        <g class="a-badge" transform="translate(160 98)">
+          <circle class="a-ring" r="34"/><circle class="a-ring2" r="25"/>
+          <rect x="-19" y="-19" width="38" height="38" rx="10" class="a-box"/>
+          <path class="a-ic" d="M-7 0l5 5 9-10"/>
+        </g>
+      </svg></div>
+      <h3>Data Quality</h3>
+      <p>Comparing captured data against its source, tracing discrepancies to their root cause, raising JIRA tickets and publishing corrected data.</p>
+    </article>
+
+    <!-- 2 python -->
+    <article class="cell c2 spot rv" style="--d:.08s">
+      <div class="art"><svg viewBox="0 0 320 190" aria-hidden="true">
+        <g class="a-axes"><path d="M40 20V160H290"/><path d="M40 125H290M40 90H290M40 55H290" class="a-dash"/></g>
+        <g class="a-bars">
+          <rect x="62" y="110" width="22" height="50"/><rect x="100" y="90" width="22" height="70"/><rect x="138" y="118" width="22" height="42"/>
+          <rect x="176" y="72" width="22" height="88"/><rect x="214" y="60" width="22" height="100"/><rect x="252" y="42" width="22" height="118"/>
+        </g>
+        <path class="a-trend" d="M73 98 111 76 149 104 187 58 225 46 263 26"/>
+        <g class="a-dots"><circle cx="73" cy="98" r="4"/><circle cx="111" cy="76" r="4"/><circle cx="149" cy="104" r="4"/><circle cx="187" cy="58" r="4"/><circle cx="225" cy="46" r="4"/><circle class="a-hot" cx="263" cy="26" r="6"/></g>
+        <text class="a-t" x="40" y="178">df.groupby("month").mean()</text>
+      </svg></div>
+      <h3>Python &amp; Analysis</h3>
+      <p>Finding trends and patterns in data, then turning them into charts, reports and dashboards that stakeholders actually read.</p>
+    </article>
+
+    <!-- 3 AI -->
+    <article class="cell c3 spot rv">
+      <div class="art"><svg viewBox="0 0 320 190" aria-hidden="true">
+        <g class="a-lines">
+          <path id="p1" d="M160 95 70 50"/><path id="p2" d="M160 95 262 52"/><path id="p3" d="M160 95 232 150"/><path id="p4" d="M160 95 88 148"/>
+        </g>
+        <g class="a-flow"><path d="M160 95 70 50"/><path d="M160 95 262 52"/><path d="M160 95 232 150"/><path d="M160 95 88 148"/></g>
+        <circle class="a-orbit" cx="160" cy="95" r="58"/>
+        <circle class="a-ring" cx="160" cy="95" r="34"/>
+        <circle class="a-box2" cx="160" cy="95" r="25"/>
+        <path class="a-ic" d="M160 82l3.2 8.8L172 94l-8.8 3.2L160 106l-3.2-8.8L148 94l8.8-3.2z"/>
+        <g class="a-sat"><circle cx="70" cy="50" r="15"/><circle cx="262" cy="52" r="15"/><circle cx="232" cy="150" r="15"/><circle cx="88" cy="148" r="15"/></g>
+        <g class="a-sat-t"><text x="70" y="53" text-anchor="middle">LLM</text><text x="262" y="55" text-anchor="middle">DB</text><text x="232" y="153" text-anchor="middle">img</text><text x="88" y="151" text-anchor="middle">UI</text></g>
+      </svg></div>
+      <h3>AI &amp; LLMs</h3>
+      <p>PaLM AI and GPT-turbo, Pinecone embeddings and Gradio — I've built a working AI support assistant in a hackathon.</p>
+    </article>
+
+    <!-- 4 web -->
+    <article class="cell c3 spot rv" style="--d:.08s">
+      <div class="art"><svg viewBox="0 0 320 190" aria-hidden="true">
+        <g class="a-win">
+          <rect class="a-frame" x="40" y="30" width="190" height="124" rx="9"/>
+          <path class="a-frame" d="M40 52H230"/>
+          <circle cx="54" cy="41" r="3"/><circle cx="66" cy="41" r="3"/><circle cx="78" cy="41" r="3"/>
+          <rect class="a-fill" x="56" y="68" width="92" height="9" rx="4"/>
+          <rect class="a-fill" x="56" y="86" width="130" height="6" rx="3"/>
+          <rect class="a-fill" x="56" y="98" width="110" height="6" rx="3"/>
+          <rect class="a-btn" x="56" y="118" width="54" height="20" rx="10"/>
+        </g>
+        <g class="a-phone">
+          <rect class="a-frame a-solid" x="196" y="64" width="72" height="108" rx="12"/>
+          <rect class="a-fill" x="208" y="82" width="48" height="26" rx="5"/>
+          <rect class="a-fill" x="208" y="116" width="48" height="6" rx="3"/>
+          <rect class="a-btn" x="208" y="132" width="48" height="14" rx="7"/>
+        </g>
+      </svg></div>
+      <h3>Web &amp; UI</h3>
+      <p>HTML, CSS, JavaScript and React front ends, with Figma, Photoshop and Canva for the design side.</p>
+    </article>
+
+    <!-- 5 db -->
+    <article class="cell c3 spot rv" style="--d:.16s">
+      <div class="art"><svg viewBox="0 0 320 190" aria-hidden="true">
+        <g class="a-db">
+          <path d="M100 62v26c0 9 26 16 60 16s60-7 60-16V62"/><path d="M100 96v26c0 9 26 16 60 16s60-7 60-16V96"/>
+          <ellipse cx="160" cy="62" rx="60" ry="16"/>
+          <path d="M100 62v0M100 130v14c0 9 26 16 60 16s60-7 60-16v-14" />
+        </g>
+        <g class="a-scan"><ellipse cx="160" cy="62" rx="60" ry="16"/></g>
+        <g class="a-rows"><path d="M132 86h56M132 118h56M132 150h56"/></g>
+        <text class="a-t" x="160" y="182" text-anchor="middle">SELECT * FROM clean_data;</text>
+      </svg></div>
+      <h3>Databases &amp; SQL</h3>
+      <p>MySQL and database management — querying, joining and checking data at the source before it moves on.</p>
+    </article>
+  </div>
+
+  <!-- toolbox layers -->
+  <div class="stack pad">
+    <div class="stack-row rv"><span>programming</span><ul><li>Python</li><li>Java</li><li>C</li><li>C# / .NET</li><li>PHP</li><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>React</li></ul></div>
+    <div class="stack-row rv"><span>data &amp; ai</span><ul><li>Data analysis</li><li>Data quality</li><li>MySQL</li><li>PaLM AI</li><li>GPT-turbo</li><li>Pinecone</li><li>Gradio</li><li>DSA (Univ. of Michigan)</li></ul></div>
+    <div class="stack-row rv"><span>tools</span><ul><li>Git / GitHub</li><li>JIRA</li><li>VS Code</li><li>Figma</li><li>Photoshop</li><li>Canva</li><li>Video editing</li></ul></div>
+    <div class="stack-row rv"><span>platforms</span><ul><li>Windows</li><li>Linux</li><li>Android</li><li>iOS</li><li>Every phase of SDLC</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ LAB: DATA QUALITY DEMO ============ -->
+<section class="sec" id="lab">
+  <div class="pad sec-head">
+    <span class="tag rv"><i class="dot"></i> lab</span>
+    <h2 class="h2 rv" style="--d:.05s">Data quality, <em>live</em></h2>
+    <div class="sec-side rv" style="--d:.1s">
+      <p>Three small tools from my day job. Watch bad records get caught in a live stream, play spot-the-difference against a source document, or run rules on a messy table. All data here is made up.</p>
+    </div>
+  </div>
+
+  <div class="pad">
+    <div class="dq rv" id="dq">
+      <div class="dq-bar">
+        <span class="dq-dots"><i></i><i></i><i></i></span>
+        <div class="lab-tabs" role="tablist" aria-label="Data quality tools">
+          <button type="button" role="tab" id="tb-stream" aria-controls="pn-stream" aria-selected="true" data-tab="stream"><b>01</b>live stream</button>
+          <button type="button" role="tab" id="tb-diff" aria-controls="pn-diff" aria-selected="false" data-tab="diff"><b>02</b>spot the difference</button>
+          <button type="button" role="tab" id="tb-validate" aria-controls="pn-validate" aria-selected="false" data-tab="validate"><b>03</b>validate a table</button>
+        </div>
+      </div>
+
+      <!-- 01 LIVE STREAM -->
+      <div class="lab-panel" id="pn-stream" role="tabpanel" aria-labelledby="tb-stream">
+        <div class="st">
+          <div class="st-main">
+            <div class="st-controls">
+              <span class="st-lbl">rules</span>
+              <button type="button" class="rule" data-rule="null" aria-pressed="true"><i></i>not_null</button>
+              <button type="button" class="rule" data-rule="dup" aria-pressed="true"><i></i>unique</button>
+              <button type="button" class="rule" data-rule="fmt" aria-pressed="true"><i></i>valid_format</button>
+              <label class="noise"><span>bad data</span><input type="range" id="stNoise" min="0" max="60" value="25" aria-label="Share of bad records"><output id="stNoiseV">25%</output></label>
+            </div>
+            <div class="st-stage"><canvas id="stCanvas" role="img" aria-label="Animated stream of data records passing through validation rules. Clean records are published, bad ones are quarantined."></canvas></div>
+            <div class="st-foot">
+              <button type="button" class="btn btn-gold sm" id="stChaos"><svg class="ico"><use href="#i-spark"/></svg><span>inject chaos</span></button>
+              <button type="button" class="btn btn-ghost sm" id="stReset"><svg class="ico"><use href="#i-reset"/></svg><span>reset</span></button>
+              <span class="st-tip">tip: switch a rule off and watch what leaks into the published data</span>
+            </div>
+          </div>
+          <aside class="st-side">
+            <div class="ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rg-t" cx="60" cy="60" r="52"/><circle class="rg-v" id="stRing" cx="60" cy="60" r="52" pathLength="100"/></svg>
+              <div class="ring-n"><b id="stScore">100</b><span>% published quality</span></div>
+            </div>
+            <div class="dq-meter">
+              <div><b id="stProc">0</b><span>processed</span></div>
+              <div><b id="stCaught">0</b><span>caught</span></div>
+              <div><b id="stLeak">0</b><span>leaked</span></div>
+            </div>
+            <p class="st-msg" id="stMsg" aria-live="polite">All rules on — bad records are caught before they reach users.</p>
+          </aside>
+        </div>
+      </div>
+
+      <!-- 02 SPOT THE DIFFERENCE -->
+      <div class="lab-panel" id="pn-diff" role="tabpanel" aria-labelledby="tb-diff" hidden>
+        <div class="df">
+          <div class="df-hud">
+            <span>round <b id="dfRound">1/3</b></span>
+            <span id="dfTitle" class="df-title">supplier invoice</span>
+            <span>score <b id="dfScore">0</b></span>
+            <span>best <b id="dfBest">0</b></span>
+            <span class="df-time" aria-hidden="true"><i id="dfTime"></i></span>
+          </div>
+          <div class="df-wrap">
+            <div class="df-grid locked" id="dfGrid"></div>
+            <div class="df-over" id="dfOver">
+              <div class="df-card">
+                <h3 id="dfOverT">Be the data detective</h3>
+                <p id="dfOverP">Compare the <b>source document</b> with the <b>captured data</b> and click every value that was captured wrongly. Same value in a different format is fine. 3 rounds, 40 seconds each.</p>
+                <button class="btn btn-gold" id="dfStart" type="button"><span>start round 1</span><svg class="ico"><use href="#i-play"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="df-foot">
+            <button class="btn btn-ghost sm" id="dfHint" type="button" disabled><svg class="ico"><use href="#i-spark"/></svg><span>hint (−40)</span></button>
+            <button class="btn btn-gold sm" id="dfSubmit" type="button" disabled><svg class="ico"><use href="#i-check"/></svg><span>submit</span></button>
+            <button class="btn btn-ghost sm" id="dfNext" type="button" hidden><span>next round</span><svg class="ico"><use href="#i-right"/></svg></button>
+            <p class="df-note" id="dfNote">Click the captured value you think is wrong.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 VALIDATE TABLE -->
+      <div class="lab-panel" id="pn-validate" role="tabpanel" aria-labelledby="tb-validate" hidden>
+        <div class="dq-subbar">
+          <span class="dq-title">customers_sample.csv</span>
+          <span class="dq-actions">
+            <button class="btn btn-gold sm" id="dqRun" type="button"><svg class="ico"><use href="#i-play"/></svg><span>run validation</span></button>
+            <button class="btn btn-ghost sm" id="dqFix" type="button" disabled><svg class="ico"><use href="#i-wand"/></svg><span>apply fixes</span></button>
+            <button class="btn btn-ghost sm icon-only" id="dqReset" type="button" aria-label="Reset demo"><svg class="ico"><use href="#i-reset"/></svg></button>
+          </span>
+        </div>
+        <div class="dq-body">
+          <div class="dq-tablewrap">
+            <table class="dq-table" id="dqTable">
+              <thead><tr><th>#</th><th>name</th><th>email</th><th>country</th><th>joined</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <aside class="dq-side">
+            <div class="dq-meter">
+              <div><b id="mIssues">0</b><span>issues</span></div>
+              <div><b id="mFixed">0</b><span>fixed</span></div>
+              <div><b id="mEsc">0</b><span>escalated</span></div>
+            </div>
+            <div class="dq-log" id="dqLog" aria-live="polite"><p class="muted">$ waiting for input…</p></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="sec" id="work">
+  <div class="pad sec-head">
+    <span class="tag rv"><i class="dot"></i> work</span>
+    <h2 class="h2 rv" style="--d:.05s">Things I've <em>built</em></h2>
+    <div class="sec-side rv" style="--d:.1s">
+      <p>Three projects across AI, IoT and the web. <a class="ul" href="https://github.com/VKAugustin" target="_blank" rel="noopener">More on GitHub ↗</a></p>
+    </div>
+  </div>
+
+  <article class="proj">
+    <div class="proj-meta pad">
+      <div class="pills rv"><span class="pill">AI</span><span class="pill">IEEE Hackathon · 2023</span></div>
+      <h3 class="rv" style="--d:.05s">Text-Based AI Customer Support</h3>
+      <p class="rv" style="--d:.1s">A text-based assistant for the customers of a fashion design store. PaLM AI handled image recognition and analysis, Pinecone embeddings powered text understanding, and a Gradio app in Python tied it into smooth conversations.</p>
+      <ul class="chips rv" style="--d:.15s"><li>Python</li><li>PaLM AI</li><li>Pinecone</li><li>Gradio</li></ul>
+    </div>
+    <div class="proj-art spot rv" style="--d:.1s">
+      <svg viewBox="0 0 640 300" aria-hidden="true">
+        <g class="pa-chat">
+          <rect class="pa-ob" x="40" y="40" width="250" height="52" rx="14"/>
+          <text class="pa-tx" x="58" y="62">Do you have this dress in navy?</text>
+          <text class="pa-tx2" x="58" y="78">[ image uploaded ]</text>
+          <rect class="pa-fill" x="120" y="116" width="290" height="70" rx="14"/>
+          <text class="pa-tx" x="138" y="140">Yes — navy, sizes S to XL.</text>
+          <text class="pa-tx2" x="138" y="158">Matched from 3 similar items.</text>
+          <g class="pa-typing"><circle cx="146" cy="226" r="4"/><circle cx="162" cy="226" r="4"/><circle cx="178" cy="226" r="4"/></g>
+        </g>
+        <g class="pa-embed">
+          <path class="pa-dash" d="M410 150 480 150"/>
+          <rect class="pa-ob" x="470" y="50" width="150" height="200" rx="12"/>
+          <text class="pa-tx2" x="486" y="72">embedding space</text>
+          <g class="pa-pts">
+            <circle cx="500" cy="110" r="3"/><circle cx="520" cy="130" r="3"/><circle cx="510" cy="160" r="3"/><circle cx="545" cy="105" r="3"/><circle cx="580" cy="125" r="3"/>
+            <circle cx="595" cy="170" r="3"/><circle cx="560" cy="195" r="3"/><circle cx="525" cy="215" r="3"/><circle cx="496" cy="190" r="3"/><circle cx="600" cy="220" r="3"/>
+          </g>
+          <g class="pa-hot"><circle cx="556" cy="150" r="14"/><circle cx="556" cy="150" r="4"/></g>
+        </g>
+      </svg>
+    </div>
+  </article>
+
+  <article class="proj flip">
+    <div class="proj-meta pad">
+      <div class="pills rv"><span class="pill">IoT · expert system</span><span class="pill">2nd-year project · 2023</span></div>
+      <h3 class="rv" style="--d:.05s">Campus Tour — Guide Expert System</h3>
+      <p class="rv" style="--d:.1s">A campus tour guide for The Open University of Sri Lanka. Users describe their purpose or where they want to go, and the system replies with detailed information, exact locations and navigation — IoT for smart interaction, Prolog for rule-based reasoning, Java for the interface.</p>
+      <ul class="chips rv" style="--d:.15s"><li>Java</li><li>Prolog</li><li>IoT</li><li>Expert system</li></ul>
+    </div>
+    <div class="proj-art spot rv" style="--d:.1s">
+      <svg viewBox="0 0 640 300" aria-hidden="true">
+        <g class="pa-map">
+          <rect x="50" y="40" width="120" height="70" rx="6"/><rect x="230" y="40" width="90" height="70" rx="6"/><rect x="380" y="40" width="70" height="110" rx="6"/>
+          <rect x="50" y="170" width="70" height="90" rx="6"/><rect x="180" y="190" width="140" height="70" rx="6"/><rect x="380" y="200" width="100" height="60" rx="6"/>
+        </g>
+        <path class="pa-route" d="M85 280 85 150 205 150 205 130 350 130 350 170 470 170 470 80"/>
+        <circle class="pa-you" cx="85" cy="280" r="6"/>
+        <g class="pa-pin" transform="translate(470 80)"><circle r="12"/><circle r="4" class="pa-pin-c"/></g>
+        <g class="pa-code">
+          <rect x="505" y="120" width="124" height="140" rx="10" class="pa-ob"/>
+          <text x="517" y="146" class="pa-tx2">route(X, Y) :-</text>
+          <text x="527" y="166" class="pa-tx2">near(X, Z),</text>
+          <text x="527" y="186" class="pa-tx2">route(Z, Y).</text>
+          <text x="517" y="230" class="pa-tx2 pa-g" style="font-size:10px">?- route(gate,lib).</text>
+        </g>
+      </svg>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="proj-meta pad">
+      <div class="pills rv"><span class="pill">Web</span><span class="pill">1st-year project · 2021</span></div>
+      <h3 class="rv" style="--d:.05s">E-Commerce Website</h3>
+      <p class="rv" style="--d:.1s">An interactive, responsive e-commerce front end that works across devices. JavaScript added dynamic behaviour, while React.js brought efficient state management and a component-based architecture — my first showcase of web development and UI skills.</p>
+      <ul class="chips rv" style="--d:.15s"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li></ul>
+    </div>
+    <div class="proj-art spot rv" style="--d:.1s">
+      <svg viewBox="0 0 640 300" aria-hidden="true">
+        <rect class="pa-ob" x="60" y="26" width="520" height="248" rx="14"/>
+        <path class="pa-ob" d="M60 66H580"/>
+        <rect class="pa-fill" x="80" y="38" width="70" height="16" rx="8"/>
+        <g transform="translate(540 46)"><g class="pa-cart"><circle r="12" class="pa-ob"/><circle cx="9" cy="-9" r="7" class="pa-badge"/><text x="9" y="-6" text-anchor="middle" class="pa-n">1</text></g></g>
+        <g class="pa-prod">
+          <g><rect class="pa-ob" x="84" y="90" width="140" height="120" rx="10"/><path class="pa-ob" d="M100 190 130 150 160 175 184 140 208 190"/><rect class="pa-fill" x="84" y="222" width="90" height="8" rx="4"/><rect class="pa-btn" x="84" y="240" width="56" height="18" rx="9"/></g>
+          <g><rect class="pa-ob" x="250" y="90" width="140" height="120" rx="10"/><circle class="pa-ob" cx="320" cy="150" r="30"/><rect class="pa-fill" x="250" y="222" width="90" height="8" rx="4"/><rect class="pa-btn" x="250" y="240" width="56" height="18" rx="9"/></g>
+          <g><rect class="pa-ob" x="416" y="90" width="140" height="120" rx="10"/><path class="pa-ob" d="M446 185V120h80v65z"/><rect class="pa-fill" x="416" y="222" width="90" height="8" rx="4"/><rect class="pa-btn" x="416" y="240" width="56" height="18" rx="9"/></g>
+        </g>
+      </svg>
+    </div>
+  </article>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="sec" id="experience">
+  <div class="pad sec-head">
+    <span class="tag rv"><i class="dot"></i> experience</span>
+    <h2 class="h2 rv" style="--d:.05s">Where I've <em>worked</em></h2>
+    <div class="sec-side rv" style="--d:.1s"><p>Three roles, one thread: getting the right information to the right people.</p></div>
+  </div>
+
+  <div class="xp">
+    <article class="xp-row spot rv">
+      <div class="xp-n"><span>01 / 03</span><b>2024/05 — now</b><i class="pill live">current</i></div>
+      <div class="xp-main">
+        <h3>Data Quality Analyst</h3><p class="org">CUBE GLOBAL · Colombo</p>
+      </div>
+      <div class="xp-body">
+        <p>Maintaining the quality and consistency of data captured from the source — identifying and resolving discrepancies through comparison and analysis, creating JIRA tickets for the relevant teams, and either publishing corrected data to end users or escalating issues as needed.</p>
+        <ul class="chips"><li>Data QA</li><li>Source comparison</li><li>JIRA</li><li>Root-cause analysis</li></ul>
+      </div>
+    </article>
+    <article class="xp-row spot rv">
+      <div class="xp-n"><span>02 / 03</span><b>2023/03 — 2023/07</b></div>
+      <div class="xp-main"><h3>Data Analyst</h3><p class="org">TBS (PVT) LTD · Nawala</p></div>
+      <div class="xp-body">
+        <p>Used Python to identify trends, patterns and insights, then built visualisations, reports and dashboards to communicate findings clearly to stakeholders.</p>
+        <ul class="chips"><li>Python</li><li>Visualisation</li><li>Dashboards</li><li>Reporting</li></ul>
+      </div>
+    </article>
+    <article class="xp-row spot rv">
+      <div class="xp-n"><span>03 / 03</span><b>2022 — 2023</b></div>
+      <div class="xp-main"><h3>Telemarketing Executive &amp; Data Scraping</h3><p class="org">TBS (PVT) LTD · Nawala</p></div>
+      <div class="xp-body">
+        <p>Held telephone consultations with individuals and companies to provide financial guidance, while maintaining and recording client information in the CRM database.</p>
+        <ul class="chips"><li>Client communication</li><li>CRM</li><li>Data scraping</li></ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="sec" id="about">
+  <div class="pad sec-head">
+    <span class="tag rv"><i class="dot"></i> about</span>
+    <h2 class="h2 rv" style="--d:.05s">Curious by nature, <em>careful with data</em></h2>
+  </div>
+
+  <div class="about pad">
+    <figure class="frame-photo rv">
+      <span class="cx tl">+</span><span class="cx tr">+</span><span class="cx bl">+</span><span class="cx br">+</span>
+      <img data-img="portrait" alt="Portrait of Vidushan Sivabalan in a navy suit" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+      <figcaption><b>Vidushan S.</b><span>Nawala, OUSL · Sri Lanka</span></figcaption>
+    </figure>
+    <div class="about-copy">
+      <p class="lead rv">Being an IT enthusiast and a proficient student, I prioritise staying abreast of the latest trends and technologies. I thrive in collaborative team settings and adapt quickly to change — fuelled by a robust work ethic and a genuine passion for continuous learning.</p>
+      <p class="rv" style="--d:.06s">Today I work as a Data Quality Analyst at CUBE GLOBAL. Outside work I build with Python, Java and the web, and I'm fascinated by IoT, cloud, cyber security and real-time graphics.</p>
+      <div class="langs rv" style="--d:.12s">
+        <h4>communication languages</h4>
+        <div class="lang" style="--p:.88"><span>English</span><i></i><em>professional</em></div>
+        <div class="lang" style="--p:1"><span>Tamil</span><i></i><em>native</em></div>
+        <div class="lang" style="--p:.78"><span>Sinhala</span><i></i><em>professional working</em></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cells edu">
+    <article class="cell c3 spot rv">
+      <span class="pill gold">2021 — 2025</span>
+      <h3>B.Sc (Hons.) Information Technology</h3>
+      <p class="org">The Open University of Sri Lanka · Dept. of Computer Science</p>
+      <ul class="chips"><li>Data Structures &amp; Algorithms</li><li>Artificial Intelligence</li><li>Computer Architecture</li><li>Operating Systems</li><li>Computer Networks</li><li>Mathematics for Computing</li><li>Project Management</li></ul>
+    </article>
+    <article class="cell c3 spot rv" style="--d:.08s">
+      <span class="pill">Secondary</span>
+      <h3>Kotagala National School</h3>
+      <p class="org">Advanced Level · Physical Science (2020)</p>
+      <p>Combined Maths <b>C</b> · Physics <b>C</b> · Chemistry <b>S</b></p>
+      <p class="org" style="margin-top:12px">Ordinary Level (2017)</p>
+      <p>Science <b>A</b> · Mathematics <b>A</b> · English <b>A</b></p>
+    </article>
+    <article class="cell c3 spot rv" style="--d:.16s">
+      <span class="pill">Interested in</span>
+      <h3>Beyond the day job</h3>
+      <ul class="chips"><li>IoT devices</li><li>USB · NFC · Wi-Fi</li><li>Cloud computing</li><li>Cyber security</li><li>VR &amp; AR</li><li>Real-time rendering</li><li>Linux</li></ul>
+    </article>
+  </div>
+
+  <div class="moments pad">
+    <figure class="rv"><img data-img="graduation" alt="Graduation day at The Open University of Sri Lanka" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><figcaption>graduation</figcaption></figure>
+    <figure class="rv" style="--d:.06s"><img data-img="standing" alt="Standing on a campus road" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><figcaption>campus</figcaption></figure>
+    <figure class="rv" style="--d:.12s"><img data-img="tree" alt="In front of an old tree" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><figcaption>among the roots</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec contact" id="contact">
+  <div class="pad">
+    <span class="tag rv"><i class="dot"></i> contact</span>
+    <h2 class="h2 big rv" style="--d:.05s">Let's build something <em>reliable</em> together.</h2>
+
+    <div class="contact-grid">
+      <div class="contact-left">
+        <div class="mail rv" style="--d:.1s">
+          <a class="mail-link" id="mailLink" href="mailto:vidushan.svka@gmail.com">vidushan.svka@gmail.com</a>
+          <button class="btn btn-ghost sm" id="copyMail" type="button"><svg class="ico"><use href="#i-copy"/></svg><span>copy</span></button>
+        </div>
+        <ul class="kv rv" style="--d:.14s">
+          <li><span>phone</span><a href="tel:+94771155583">+94 77 11 55 583</a></li>
+          <li><span>based in</span><b>Hatton, Nuwara Eliya</b></li>
+        </ul>
+        <ul class="links rv" style="--d:.18s">
+          <li><a href="https://linkedin.com/in/vidushan" target="_blank" rel="noopener">LinkedIn <svg class="ico"><use href="#i-up-right"/></svg></a></li>
+          <li><a href="https://github.com/VKAugustin" target="_blank" rel="noopener">GitHub <svg class="ico"><use href="#i-up-right"/></svg></a></li>
+          <li><a href="https://leetcode.com/Vidushan" target="_blank" rel="noopener">LeetCode <svg class="ico"><use href="#i-up-right"/></svg></a></li>
+          <li><a href="https://hackerrank.com/profile/vidushan" target="_blank" rel="noopener">HackerRank <svg class="ico"><use href="#i-up-right"/></svg></a></li>
+          <li><a href="https://vidushan.w3spaces.com" target="_blank" rel="noopener">Website <svg class="ico"><use href="#i-up-right"/></svg></a></li>
+        </ul>
+      </div>
+
+      <form class="cform spot rv" id="cform" novalidate style="--d:.12s">
+        <label class="fld"><span>name</span><input type="text" id="fName" autocomplete="name" placeholder="Your name" required></label>
+        <label class="fld"><span>email</span><input type="email" id="fEmail" autocomplete="email" placeholder="you@example.com" required></label>
+        <label class="fld"><span>message</span><textarea id="fMsg" rows="4" placeholder="What are we building?" required></textarea></label>
+        <button class="btn btn-gold" type="submit"><span>Send message</span><svg class="ico"><use href="#i-up-right"/></svg></button>
+        <p class="note">Opens your email app with the message ready to send.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="pad foot-in">
+    <p>©<span id="year">2026</span> Vidushan Sivabalan</p>
+    <p class="foot-r"><a href="#top" class="ul">back to top ↑</a></p>
+  </div>
+</footer>
+
+</div><!-- /frame -->
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js" defer></script>
+</body>
+</html>
