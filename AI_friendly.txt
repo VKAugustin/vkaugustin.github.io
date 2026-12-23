@@ -71,7 +71,9 @@ trackers.
  #experience  timeline
  #about     portrait, communication-language bars, education/interest cells,
             3 photos
- #contact   copy-email button, contact form, location
+ #contact   location, social links (LinkedIn/GitHub/LeetCode/HackerRank/Website),
+            contact form. NO e-mail address and NO phone number are shown on the
+            page (owner removed them on 2026-12-24 - the form is the only way in).
  <footer class="foot">
 
 Section ids used by the nav / scroll-spy: skills, lab, work, experience, about,
@@ -124,7 +126,7 @@ display:inline-flex and would otherwise ignore the hidden attribute.
  lab tabs                             ARIA tabs
  live data stream (canvas)            has a compact layout under 560px wide
  spot-the-difference game
- contact module                       copy e-mail, form submit, mailto fallback
+ contact module                       form submit (Formspree) + year in footer
 
 Pitfalls learned the hard way:
  * When editing JS programmatically with String.replace, "$$" in the
@@ -142,13 +144,15 @@ Pitfalls learned the hard way:
 ======================================================================
 Provider: Formspree. Endpoint (public, already in script.js):
   https://formspree.io/f/mrpkyyyr
-Constants at the top of the contact module in script.js:  TO (public e-mail)
-and FORM_URL.
+Constant at the top of the contact module in script.js: FORM_URL.
 Flow: validate -> check hidden honeypot field #fHoney (bots fill it; if filled,
 silently pretend success) -> fetch POST JSON {name, email, message, _subject}
 with a 15 s AbortController timeout -> success when res.ok and no json.error /
-ok===false -> otherwise fall back to a mailto: link so the visitor can still
-reach the owner. Messages are delivered to the owner's inbox by Formspree.
+ok===false -> otherwise show a toast asking the visitor to try again or use
+LinkedIn. There is deliberately NO mailto: fallback and NO e-mail/phone anywhere
+in the page source (the owner does not want them public; this also avoids
+scrapers). Do not re-add a copy-email button, mailto/tel links or a TO address.
+Messages are delivered to the owner's inbox by Formspree.
 The Formspree dashboard/spam settings belong to the owner's account; an agent
 cannot change them. Other providers were tried and rejected (FormSubmit was
 very slow, Web3Forms returned 403) - do not switch without testing.
@@ -220,6 +224,10 @@ text + <title>/meta description, and both CV files.
 ======================================================================
 11. PRIVACY RULES (IMPORTANT)
 ======================================================================
+ * Do NOT show the owner's e-mail address or phone number on the site, in
+   script.js or in this file (removed on purpose, 2026-12-24). Note: the
+   downloadable CV (PDF/DOCX) still contains them because employers need them;
+   that is a separate decision for the owner.
  * Do NOT add the owner's former reference person (name, phone, e-mail) to the
    site or the CV. The owner explicitly said no reference person on the page.
  * Do not publish other people's personal data. Do not send the owner's

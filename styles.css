@@ -430,9 +430,6 @@ strong, b { font-weight: 600; color: var(--head); }
 /* ================= CONTACT ================= */
 .contact { padding-bottom: clamp(60px, 8vw, 110px); }
 .contact-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(30px, 6vw, 80px); margin-top: 52px; align-items: start; }
-.mail { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 14px 14px 14px 22px; border: 1px dashed var(--stroke2); border-radius: 16px; }
-.mail-link { font-size: clamp(.95rem, 1.8vw, 1.25rem); color: var(--head); letter-spacing: -.03em; transition: color .2s; word-break: break-all; }
-.mail-link:hover { color: var(--accent); }
 .kv { margin-top: 20px; }
 .kv li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 14px 4px; border-bottom: 1px dashed var(--stroke); font-size: 13px; }
 .kv span { color: var(--muted); }

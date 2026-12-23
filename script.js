@@ -810,34 +810,14 @@
     build();
   })();
 
-  /* ---------- contact: copy e-mail, mailto form, clock ---------- */
+  /* ---------- contact form (Formspree) ---------- */
   (() => {
-    const copyBtn = $('#copyMail'), mail = $('#mailLink');
-    copyBtn.addEventListener('click', async () => {
-      const txt = mail.textContent.trim();
-      try { await navigator.clipboard.writeText(txt); }
-      catch (e) {
-        const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select();
-        try { document.execCommand('copy'); } catch (_) {} t.remove();
-      }
-      copyBtn.querySelector('span').textContent = 'copied';
-      toast('email address copied');
-      setTimeout(() => { copyBtn.querySelector('span').textContent = 'copy'; }, 1800);
-    });
-
     const form = $('#cform');
-    const TO = 'vidushan.svka@gmail.com';
-    // Paste your Formspree form link here, e.g. 'https://formspree.io/f/abcdwxyz'
-    // (free: formspree.io -> New form). It is safe to keep in public code.
-    // While empty, the form simply opens the visitor's email app instead.
+    // Formspree endpoint (safe to keep in public code). The owner's address is deliberately NOT on the page.
     const FORM_URL = 'https://formspree.io/f/mrpkyyyr';
     const noteEl = $('.note', form);
-    if (noteEl) noteEl.textContent = FORM_URL ? 'Your message is delivered straight to my inbox.' : 'Opens your email app with the message ready to send.';
+    if (noteEl) noteEl.textContent = 'Your message is delivered straight to my inbox.';
     const sendBtn = $('button[type="submit"]', form), sendLbl = $('span', sendBtn);
-    const mailtoFallback = (name, email, text) => {
-      const body = `${text}\n\n— ${name} (${email})`;
-      location.href = `mailto:${TO}?subject=${encodeURIComponent('Hello from your portfolio — ' + name)}&body=${encodeURIComponent(body)}`;
-    };
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const name = $('#fName'), email = $('#fEmail'), msg = $('#fMsg');
@@ -849,7 +829,6 @@
       const data = { name: name.value.trim(), email: email.value.trim(), message: msg.value.trim() };
       // hidden honeypot: bots fill it in, people never see it
       if ($('#fHoney').value) { toast('message sent — thank you!'); form.reset(); return; }
-      if (!FORM_URL) { toast('opening your email app…'); mailtoFallback(data.name, data.email, data.message); return; }
       sendBtn.disabled = true; sendLbl.textContent = 'Sending…';
       const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
       try {
@@ -865,8 +844,7 @@
         setTimeout(() => { sendLbl.textContent = 'Send message'; }, 3500);
       } catch (err) {
         sendLbl.textContent = 'Send message';
-        toast('could not send directly — opening your email app instead');
-        mailtoFallback(data.name, data.email, data.message);
+        toast('could not send right now — please try again, or message me on LinkedIn');
       } finally { clearTimeout(timer); sendBtn.disabled = false; }
     });
     $$('input, textarea', form).forEach(el => el.addEventListener('input', () => el.parentElement.classList.remove('err')));
